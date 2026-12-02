@@ -57,7 +57,7 @@ function Shell({ children }: { children: ReactNode }) {
   const me = useMe();
   const [pending, setPending] = useState<number | null>(null);
   useEffect(() => {
-    const tick = () => api<{ awaiting_review: number }>("/stats").then((s) => setPending(s.awaiting_review)).catch(() => { });
+    const tick = () => api<{ awaiting_review: number }>("/stats").then((s) => setPending(s.awaiting_review)).catch(() => {});
     tick();
     const t = setInterval(tick, 10000);
     return () => clearInterval(t);
@@ -69,7 +69,7 @@ function Shell({ children }: { children: ReactNode }) {
       <a className="skip" href="#main">Skip to content</a>
       <nav className="rail" aria-label="Main">
         <div className="brand">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="3" fill="none" stroke="currentColor" strokeWidth="3" /><path d="M10 16.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="3" fill="none" stroke="currentColor" strokeWidth="3"/><path d="M10 16.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg>
           <span>InvoiceFlow</span>
         </div>
         <NavLink to="/" end>Process invoice</NavLink>

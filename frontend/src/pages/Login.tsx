@@ -26,6 +26,10 @@ export default function Login({ onSignedIn }: { onSignedIn: () => void }) {
   return (
     <div className="login">
       <section className="login-copy">
+        <div className="login-brand">
+          <img src="/logo-mark.png" alt="" width="64" height="46" />
+          <span>InvoiceFlow</span>
+        </div>
         <h1>Every invoice, checked the same way, with the reasons written down.</h1>
         <p>
           InvoiceFlow reads a vendor invoice, matches it to the vendor and purchase order, applies

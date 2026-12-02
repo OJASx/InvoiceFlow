@@ -111,11 +111,15 @@ main { min-width: 0; }
 
 /* ---------- Login ---------- */
 .login { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
-.login-copy { padding: 12vh var(--s7); background: var(--ink); color: #dfe6ef;
+.login-copy { padding: var(--s7); background: var(--ink); color: #dfe6ef;
   background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(201,214,223,.10) 31px 32px); }
+.login-copy { position: relative; display: flex; flex-direction: column; justify-content: center; }
+.login-brand { position: absolute; top: var(--s6); left: var(--s7); display: flex; align-items: center; gap: var(--s3); }
+.login-brand img { height: 46px; width: auto; }
+.login-brand span { color: #fff; font-size: 24px; font-weight: 650; font-stretch: 85%; letter-spacing: .005em; }
 .login-copy h1 { color: #fff; font-size: 44px; font-stretch: 72%; max-width: 15ch; font-weight: 640; }
 .login-copy p { margin-top: var(--s5); max-width: 46ch; font-size: 17px; line-height: 1.6; }
-.login-form { padding: 12vh var(--s7); display: grid; gap: var(--s4); align-content: start; max-width: 460px; }
+.login-form { padding: var(--s7); display: grid; gap: var(--s4); align-content: center; max-width: 460px; }
 .login-form h2 { font-size: 24px; margin-bottom: var(--s2); }
 .login-form .primary { padding: 10px; }
 .demo-accounts { border: 1px solid var(--rule); border-radius: 8px; padding: var(--s3); margin-top: var(--s3); display: grid; gap: var(--s2); }
@@ -141,6 +145,8 @@ main { min-width: 0; }
 }
 .samples li p { color: var(--ink-2); font-size: 14px; margin-top: 2px; max-width: 62ch; }
 .expect { font-size: 13px; white-space: nowrap; }
+a.expect { font-weight: 600; text-decoration: underline; text-decoration-color: currentColor; }
+.expect.tone-muted { color: var(--ink-3); }
 .expect.tone-green { color: var(--green); } .expect.tone-amber { color: var(--amber); } .expect.tone-red { color: var(--red); }
 
 /* ---------- Run ---------- */
@@ -328,6 +334,7 @@ table.ledger { width: 100%; border-collapse: collapse; background: var(--sheet);
   .login { grid-template-columns: 1fr; }
   .login-copy, .login-form { padding: var(--s6) var(--s5); }
   .login-copy h1 { font-size: 32px; }
+  .login-brand { position: static; margin-bottom: var(--s5); }
   .samples li { grid-template-columns: 1fr auto; }
   .samples li .expect { grid-column: 1; }
   .figures { grid-template-columns: repeat(2, 1fr); }
